@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0F172A;
+  --card: #1E293B;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --accent: #38BDF8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 64px;
+}
+
+.phone {
+  flex: none;
+  background: var(--card);
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.chip {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+
+.byline {
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* Gallery layout: text column on the left, phones on the right */
+.gallery { width: 1600px; height: 1000px; gap: 64px; }
+.gallery .copy { flex: 1; }
+.gallery .eyebrow { font-size: 18px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+.gallery h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; }
+.gallery p { font-size: 24px; line-height: 1.5; color: var(--muted); }
+.gallery .source { margin-top: 32px; font-size: 16px; color: var(--muted); opacity: 0.8; }
+.gallery .phones { display: flex; gap: 40px; }
+.gallery .shot { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.gallery .phone { width: 380px; height: 790px; }
+.gallery .label { font-size: 18px; font-weight: 500; color: var(--muted); }

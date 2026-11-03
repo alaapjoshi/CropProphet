@@ -20,7 +20,7 @@ const Homepage = () => {
           <FontAwesome name="bars" size={24} color="#333" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.profileIconContainer}>
-          <Image source={require('./assets/profile.jpg')} style={styles.profileIcon} />
+          <Image source={require('../../assets/profile.jpg')} style={styles.profileIcon} />
         </TouchableOpacity>
       </View>
       <Text style={{color: "#FFFFFF", fontSize: 35, fontWeight: 'bold', textAlign: 'center'}}>
@@ -57,7 +57,7 @@ const Homepage = () => {
     <Text style={styles.title}>Crop Prophet</Text>
 
     <Image
-        source={require('./assets/logonotext.png')}
+        source={require('../../assets/logonotext.png')}
         style={styles.image}
       />
           <View style={{marginTop: 40}}> 

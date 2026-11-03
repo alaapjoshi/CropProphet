@@ -4,10 +4,10 @@ import { NavigationContainer } from '@react-navigation/native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 //screens
-import Risk from './risk';
-import Forumaster from './forum/forummaster';
-import Homepage from './home';
-import WeatherForecast from './WeatherForcast';
+import Risk from './src/screens/RiskScreen';
+import Forumaster from './src/screens/forum/ForumNavigator';
+import Homepage from './src/screens/HomeScreen';
+import WeatherForecast from './src/screens/WeatherScreen';
 
   import { LogBox } from 'react-native';
 

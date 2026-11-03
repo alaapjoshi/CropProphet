@@ -2,9 +2,10 @@ import React, { useState, useRef } from 'react';
 import { View, StyleSheet, FlatList, Text, TextInput, TouchableOpacity } from 'react-native';
 import { Appbar } from 'react-native-paper';
 import axios from 'axios';
+import { OPENAI_API_KEY } from '../config/keys';
 
 const API_URL = 'https://api.openai.com/v1/chat/completions'; // Replace this with your OpenAI API endpoint
-const apiKey = ''; // Replace this with your actual API key from OpenAI
+const apiKey = OPENAI_API_KEY; // Set EXPO_PUBLIC_OPENAI_API_KEY in .env (see .env.example)
 
 const CropListScreen = () => {
   const [crops, setCrops] = useState([]);

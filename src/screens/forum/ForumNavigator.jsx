@@ -2,11 +2,11 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import CreatePostScreen from '../CreatePostScreen';
+import CreatePostScreen from './CreatePostScreen';
 
-import FullPostScreen from './FullPostScreen';
+import FullPostScreen from './PostDetailScreen';
 
-import ForumScreen from './forum';
+import ForumScreen from './ForumScreen';
 
 
 const Stack = createStackNavigator();

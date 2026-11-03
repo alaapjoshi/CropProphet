@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, FlatList, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import * as Location from 'expo-location';
 import axios from 'axios';
+import { OPENAI_API_KEY, OPENWEATHER_API_KEY } from '../config/keys';
 
-const API_KEY = 'YOUR_OPENWEATHERMAP_API_KEY';
+const API_KEY = OPENWEATHER_API_KEY; // Set EXPO_PUBLIC_OPENWEATHER_API_KEY in .env
 const API_BASE_URL = 'https://api.openweathermap.org/data/2.5/forecast';
 
 const WeatherForecast = () => {
@@ -52,7 +53,7 @@ const WeatherForecast = () => {
 
     try {
           const weatherText = formatWeatherDataToText(weatherData); // Format weather data into a textual representation
-          const apiKey = ''; // Replace with your actual API key
+          const apiKey = OPENAI_API_KEY; // Set EXPO_PUBLIC_OPENAI_API_KEY in .env
           const url = 'https://api.openai.com/v1/chat/completions';
           const headers = {
             'Content-Type': 'application/json',

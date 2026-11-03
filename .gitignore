@@ -1,4 +1,41 @@
-node_modules
-./expo
-.expo
-expo 
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native builds
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Environment (API keys) - keep only the example file
+.env
+.env*
+!.env.example
+
+# Python (the YOLOv5 model server is kept outside this repo)
+__pycache__/
+*.pyc
+
+# Logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# OS / editor / tools
+.DS_Store
+.vscode/
+.idea/
+.claude/
+
+# Old local secrets file
+secrets.txt

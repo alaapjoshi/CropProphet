@@ -1,11 +1,5 @@
-const firebaseConfig = {
-    apiKey: "AIzaSyBLuanvhHr-cQv_WB6OpA-sxmufRkKssu0",
-    authDomain: "cropprophet-f3963.firebaseapp.com",
-    projectId: "cropprophet-f3963",
-    storageBucket: "cropprophet-f3963.appspot.com",
-    messagingSenderId: "739832215887",
-    appId: "1:739832215887:web:9c0b066b7d7c99bbb26d3a"
-  };import React, { useEffect, useState } from 'react';
+import { firebaseConfig } from '../../config/firebase';
+import React, { useEffect, useState } from 'react';
   import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
   import { initializeApp } from "firebase/app";
   import { getFirestore, collection, query, onSnapshot } from "firebase/firestore";
