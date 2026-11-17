@@ -29,7 +29,7 @@ Built solo at **YouthCodeX 2023**, where it won the **Innovator's Excellence Awa
     <td width="50%"><img src="docs/images/gallery-4.png" alt="Forum post list, a full post, and the new post form" /><br /><sub>Community forum backed by Firestore</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-5.png" alt="Architecture diagram: the Expo app calls OpenAI, OpenWeather and Firestore; a separate YOLOv5 server is not yet connected" /><br /><sub>How the app and its services fit together</sub></td>
+    <td width="50%"><img src="docs/images/gallery-5.png" alt="Architecture diagram: the Expo app calls OpenAI, OpenWeather and Firestore; the separate Flask + YOLOv5 experiment is not included in this repo and the app never calls it" /><br /><sub>App services and a separate, unconnected Flask + YOLOv5 experiment that is not included here</sub></td>
     <td width="50%"></td>
   </tr>
 </table>
@@ -45,10 +45,12 @@ Built solo at **YouthCodeX 2023**, where it won the **Innovator's Excellence Awa
 
 ## Getting Started
 
+This app is pinned to **Expo SDK 49**. Current Expo Go no longer opens SDK 49 projects. Use an Expo Go build for SDK 49 on a supported device or emulator, or create a development build for this project.
+
 ### Prerequisites
 
 - Node.js 18+ and npm.
-- Expo Go on a phone, or the iOS Simulator / Android emulator.
+- An Expo Go build for SDK 49 or a development build, running on a supported phone, iOS Simulator or Android emulator.
 - An OpenAI API key, an OpenWeather API key, and a Firebase project with Cloud Firestore enabled.
 
 ### Installation
@@ -69,7 +71,7 @@ Expo embeds every `EXPO_PUBLIC_*` value in the app bundle, so anyone with the bu
 npx expo start
 ~~~
 
-Scan the QR code with Expo Go (or press `i` for the iOS Simulator). Use the bottom tabs:
+Scan the QR code with an Expo Go build for SDK 49 (or press `i` for a compatible iOS Simulator). For a development build, install it first and start Metro with `npx expo start --dev-client`. Use the bottom tabs:
 
 - **Risk**: tap **Add Crop**, type risk notes into the new field, then tap **Fetch Risks** to get an explanation for each entry.
 - **Detect**: allow location access to load the forecast; the AI analysis appears above the list.
@@ -104,11 +106,11 @@ flowchart LR
 
 The Risk tab sends one Chat Completions request per crop entry and shows each reply under its entry. The Detect tab asks for location permission, fetches the OpenWeather 5-day forecast in imperial units, turns it into plain text, and asks the model how that weather will affect common crops. The forum subscribes to the `forumPosts` collection with Firestore's `onSnapshot`, so new posts show up without a refresh.
 
-During the hackathon a separate Flask server with a custom YOLOv5 model for leaf disease detection was also built, but it is kept outside this repo and the app does not call it yet.
+During the hackathon, a separate Flask + YOLOv5 leaf disease detection experiment lived in a separate local folder. It is not included in this repo, was never connected to the app, and the app never calls it.
 
 ## Known Limitations
 
-- Built in 2023 on Expo SDK 49. Current versions of the Expo Go app no longer open SDK 49 projects, so running it today needs an older Expo Go or an upgrade to a newer SDK.
+- Built in 2023 and pinned to Expo SDK 49. Current Expo Go no longer opens SDK 49 projects; use an Expo Go build for SDK 49 or a development build, or upgrade the project to a newer SDK.
 - API keys ship inside the app bundle. A real release would move the OpenAI call behind a small authenticated backend.
 - The Risk tab has no field for the crop name, so the crop is described in the risk notes.
 - The home screen's quick access icons are decorative, and the forum has no sign-in.
@@ -117,7 +119,7 @@ During the hackathon a separate Flask server with a custom YOLOv5 model for leaf
 ## Future Improvements
 
 - Move the OpenAI requests to a server so no private key is shipped to devices.
-- Connect the YOLOv5 leaf disease model so farmers can diagnose a photo of a leaf.
+- Add photo-based leaf disease detection; the separate Flask + YOLOv5 experiment is not included here and was never connected to the app.
 - Add sign-in and Firestore security rules for the forum.
 - Make the home screen shortcuts navigate to their tabs.
 
