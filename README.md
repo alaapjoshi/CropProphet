@@ -2,13 +2,13 @@
 
 > A mobile app that helps farmers spot crop risks with AI, see how the weather will affect their crops, and trade tips in a forum.
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) ![React Native](https://img.shields.io/badge/React_Native-Expo_SDK_49-000020?style=flat&logo=expo&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat&logo=firebase&logoColor=black) ![Award](https://img.shields.io/badge/YouthCodeX-Innovator's_Excellence_Award-38BDF8?style=flat)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) ![React Native](https://img.shields.io/badge/React_Native-Expo_SDK_49-000020?style=flat&logo=expo&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat&logo=firebase&logoColor=black) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
 
 ![Project cover](docs/images/cover.png)
 
 ## About
 
-Unexpected weather, pests and disease can wipe out a harvest, and small farmers rarely have an agronomist on call. CropProphet puts three tools in one React Native app: an AI explanation of what could hurt a given crop, an AI reading of the local weather forecast, and a community forum for growers. It chains a live OpenWeather forecast into a GPT prompt and syncs forum posts in real time with Firestore. It won the **Innovator's Excellence Award** at **YouthCodeX** ([Devpost](https://devpost.com/software/crop-prophet), [demo video](https://www.youtube.com/watch?v=wICABY0fqa8)).
+Built solo at **YouthCodeX 2023**, where it won the **Innovator's Excellence Award** ([Devpost](https://devpost.com/software/crop-prophet), [demo video](https://www.youtube.com/watch?v=wICABY0fqa8)). Unexpected weather, pests and disease can wipe out a harvest, and small farmers rarely have an agronomist on call. CropProphet puts three tools in one React Native app: an AI explanation of what could hurt a given crop, an AI reading of the local weather forecast, and a community forum for growers. It chains a live OpenWeather forecast into a GPT prompt and syncs forum posts in real time with Firestore.
 
 ## Features
 
@@ -108,6 +108,7 @@ During the hackathon a separate Flask server with a custom YOLOv5 model for leaf
 
 ## Known Limitations
 
+- Built in 2023 on Expo SDK 49. Current versions of the Expo Go app no longer open SDK 49 projects, so running it today needs an older Expo Go or an upgrade to a newer SDK.
 - API keys ship inside the app bundle. A real release would move the OpenAI call behind a small authenticated backend.
 - The Risk tab has no field for the crop name, so the crop is described in the risk notes.
 - The home screen's quick access icons are decorative, and the forum has no sign-in.
@@ -125,8 +126,6 @@ During the hackathon a separate Flask server with a custom YOLOv5 model for leaf
 **Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
-TODO(Alaap): list any YouthCodeX teammates here, and trim About and Features to the parts you built if this was a team project.
-
 ## License
 
-TODO(Alaap): no license yet. Add an MIT LICENSE (copyright Alaap Joshi) if you want one, then replace this line with: MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
