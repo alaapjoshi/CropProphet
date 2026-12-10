@@ -125,7 +125,7 @@ During the hackathon, a separate Flask + YOLOv5 leaf disease detection experimen
 
 ## Author
 
-**Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
+**Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License
