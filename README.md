@@ -21,15 +21,15 @@ Built solo at **YouthCodeX 2023**, where it won the **Innovator's Excellence Awa
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-1.png" alt="CropProphet home screen with Welcome Back header, quick access icons and the app logo" /><br /><sub>Home screen with quick access icons and the app's tagline</sub></td>
-    <td width="50%"><img src="docs/images/gallery-2.png" alt="Risk tab showing a generated explanation of factors that can cut potato yield" /><br /><sub>AI crop risk analysis for potatoes</sub></td>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Home screen with a Welcome Back header, three quick access icons, the Crop Prophet logo, the tagline Harvesting Insight, Cultivating Success, and Home, Risk, Detect and Forum tabs" /><br /><sub>Home screen with quick access icons, the logo and the app's tagline</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Risk tab with a potato risk note and a generated explanation of environmental factors that can cut potato yield, above Add Crop and Fetch Risks buttons" /><br /><sub>Risk tab: a generated breakdown of what could cut potato yield</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-3.png" alt="Forecast list for the current location next to an AI analysis of how the weather affects common crops" /><br /><sub>Local forecast and its AI crop-impact analysis</sub></td>
-    <td width="50%"><img src="docs/images/gallery-4.png" alt="Forum post list, a full post, and the new post form" /><br /><sub>Community forum backed by Firestore</sub></td>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Two phones: a list of forecast entries with temperature in Fahrenheit, conditions and timestamps, next to a written AI analysis of how the forecast affects corn, wheat, soybeans, tomatoes and potatoes" /><br /><sub>Detect tab: the local forecast and the AI analysis of its effect on common crops</sub></td>
+    <td width="50%"><img src="docs/images/gallery-4.png" alt="Three phones: the forum post list with an Upload Post button, a full post titled The secret to growing potatoes, and the new post form with Title and Content fields" /><br /><sub>Forum tab: post list, full post and new post form</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-5.png" alt="Architecture diagram: the Expo app calls OpenAI, OpenWeather and Firestore; the separate Flask + YOLOv5 experiment is not included in this repo and the app never calls it" /><br /><sub>App services and a separate, unconnected Flask + YOLOv5 experiment that is not included here</sub></td>
+    <td width="50%"><img src="docs/images/gallery-5.png" alt="Diagram: the CropProphet app connects to OpenAI Chat Completions, the OpenWeather forecast API and Firebase Firestore; a separate Flask + YOLOv5 experiment is shown apart, not part of this repo and never called by the app" /><br /><sub>The app and its three services, with the separate YOLOv5 experiment set apart</sub></td>
     <td width="50%"></td>
   </tr>
 </table>
@@ -88,8 +88,10 @@ CropProphet/
   src/screens/            # home, crop risk and weather screens
   src/screens/forum/      # forum list, post detail and new-post screens
   assets/                 # logo, icons and images
-  docs/images/            # README cover and gallery, with HTML sources in src/
+  app.json                # Expo app config
+  docs/images/            # README cover and gallery, with HTML sources and render script in src/
   .env.example            # template for the keys the app needs
+  LICENSE                 # MIT
 ~~~
 
 ## How It Works
@@ -106,15 +108,9 @@ flowchart LR
 
 The Risk tab sends one Chat Completions request per crop entry and shows each reply under its entry. The Detect tab asks for location permission, fetches the OpenWeather 5-day forecast in imperial units, turns it into plain text, and asks the model how that weather will affect common crops. The forum subscribes to the `forumPosts` collection with Firestore's `onSnapshot`, so new posts show up without a refresh.
 
+The Risk tab has no field for the crop name, so the crop is described in the risk notes. The home screen's quick access icons are decorative, and the forum has no sign-in. API keys ship inside the app bundle, so a real release would move the OpenAI call behind a small authenticated backend. AI output is general guidance, not a validated yield prediction.
+
 During the hackathon, a separate Flask + YOLOv5 leaf disease detection experiment lived in a separate local folder. It is not included in this repo, was never connected to the app, and the app never calls it.
-
-## Known Limitations
-
-- Built in 2023 and pinned to Expo SDK 49. Current Expo Go no longer opens SDK 49 projects; use an Expo Go build for SDK 49 or a development build, or upgrade the project to a newer SDK.
-- API keys ship inside the app bundle. A real release would move the OpenAI call behind a small authenticated backend.
-- The Risk tab has no field for the crop name, so the crop is described in the risk notes.
-- The home screen's quick access icons are decorative, and the forum has no sign-in.
-- AI output is general guidance, not a validated yield prediction.
 
 ## Future Improvements
 
@@ -122,6 +118,8 @@ During the hackathon, a separate Flask + YOLOv5 leaf disease detection experimen
 - Add photo-based leaf disease detection; the separate Flask + YOLOv5 experiment is not included here and was never connected to the app.
 - Add sign-in and Firestore security rules for the forum.
 - Make the home screen shortcuts navigate to their tabs.
+- Add a crop name field to the Risk tab.
+- Upgrade the project to a current Expo SDK.
 
 ## Author
 
