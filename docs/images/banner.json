@@ -1,0 +1,27 @@
+{
+ "title": "CropProphet",
+ "eyebrow": "Innovator\u2019s Excellence Award \u00b7 YouthCodeX 2023",
+ "tagline": "Helps growers explore crop risks, understand local forecasts, and share tips.",
+ "chips": [
+  "React Native",
+  "Expo",
+  "Firebase",
+  "OpenAI"
+ ],
+ "accent": "#4CAF50",
+ "stats": [
+  [
+   "1",
+   "hackathon award"
+  ],
+  [
+   "1.2k",
+   "lines of code"
+  ],
+  [
+   "11",
+   "commits"
+  ]
+ ],
+ "shot": "/Users/alaapjoshi/Developer/readme-redo/CropProphet/docs/images/src/screens/risk-result.png"
+}
